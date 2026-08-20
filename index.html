@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台北網友無限回訪餐廳指南</title>
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --bg-color: #f9f9f9;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --border-color: #e0e0e0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Microsoft JhengHei';
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .source-link {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .source-link a {
+            display: inline-block;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9em;
+            padding: 6px 16px;
+            background-color: #e8f6fd;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        .source-link a:hover {
+            background-color: #d6eaf8;
+            color: #2980b9;
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+        .control-group {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+        .control-group label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        input, select {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1em;
+            outline: none;
+        }
+        input:focus, select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(255, 107, 107, 0.3);
+        }
+        .category-section {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        .category-title {
+            color: #2c3e50;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        li:last-child {
+            border-bottom: none;
+        }
+        .rest-name {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #d35400;
+        }
+        .rest-dish {
+            background-color: #f1c40f;
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            margin: 0 5px;
+        }
+        .rest-address {
+            color: #7f8c8d;
+            font-size: 0.95em;
+        }
+        .map-btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.85em;
+            margin-left: auto;
+            transition: background-color 0.3s;
+            white-space: nowrap;
+        }
+        .map-btn:hover {
+            background-color: #2980b9;
+        }
+        .no-results {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1.2em;
+            padding: 50px;
+        }
+        @media (max-width: 600px) {
+            .map-btn { margin-left: 0; margin-top: 5px; width: 100%; text-align: center;}
+            li { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🍽️ 台北網友無限回訪餐廳指南</h1>
+    
+    <!-- 原始文獻連結 -->
+    <div class="source-link">
+        <a href="https://www.threads.com/@min9781_/post/DMFYUOeAJgf/%E6%8B%9C%E8%A8%97%E4%B8%80%E4%BA%BA%E8%AA%AA%E4%B8%80%E5%80%8B%E4%BA%A4%E5%87%BA%E4%BD%A0%E5%9C%A8%E5%8F%B0%E5%8C%97%E5%B7%B2%E7%B6%93%E5%A5%BD%E5%B9%BE%E5%88%B7%E5%B7%A8%E5%A5%BD%E5%90%83%E6%9C%83%E4%B8%80%E7%9B%B4%E5%9B%9E%E8%A8%AA%E7%9A%84%E9%A4%90%E5%BB%B3%E4%B8%8D%E8%83%BD%E6%B2%92%E6%9C%89%E5%90%83%E5%88%B0%E7%9A%84%E7%BE%8E%E9%A3%9F%E8%AB%8B%E5%A4%A7%E5%AE%B6%E5%A5%BD%E5%A5%BD%E7%87%92%E6%88%91%E4%B8%80%E4%B8%8B?hl=zh-tw" target="_blank">
+            🔗 Thread原文連結
+        </a>
+    </div>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="searchInput">🔍 關鍵字搜尋</label>
+            <input type="text" id="searchInput" placeholder="搜尋店名、餐點、地址...">
+        </div>
+        <div class="control-group">
+            <label for="categoryFilter">📂 料理分類</label>
+            <select id="categoryFilter">
+                <option value="all">顯示全部分類</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="regionFilter">📍 所在區域</label>
+            <select id="regionFilter">
+                <option value="all">顯示全部區域</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="resultsContainer">
+        <!-- 資料會由 JavaScript 動態生成 -->
+    </div>
+</div>
+
+<script>
+    // 原始餐廳資料庫
+    const rawData = [
+        // === 麵食 / 牛肉麵 / 小吃 / 傳統台菜 ===
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "今大滷肉飯", dish: "滷肉飯", address: "新北市三重區大仁街40號", link: "https://www.google.com/maps/search/?api=1&query=今大滷肉飯+三重" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "志明牛肉麵", dish: "清燉牛肉麵/半筋半肉", address: "台北市北投區中央北路一段228巷3號", link: "https://www.google.com/maps/search/?api=1&query=志明牛肉麵+北投" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "東引快刀手", dish: "牛肉麵/小菜", address: "台北市松山區光復南路54號", link: "https://www.google.com/maps/search/?api=1&query=東引快刀手+光復南路" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "老外一品牛肉麵", dish: "牛肉麵", address: "台北市中山區吉林路403號", link: "https://www.google.com/maps/search/?api=1&query=老外一品牛肉麵" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "劉山東牛肉麵", dish: "牛肉麵", address: "台北市中正區開封街一段14巷2號", link: "https://www.google.com/maps/search/?api=1&query=劉山東牛肉麵" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "大膽牛肉麵(大膽牛腩麵)", dish: "牛肉麵", address: "台北市松山區遼寧街222號", link: "https://www.google.com/maps/search/?api=1&query=大膽牛腩麵" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "昆陽牛肉麵", dish: "牛肉麵", address: "台北市南港區昆陽街140巷5號", link: "https://www.google.com/maps/search/?api=1&query=昆陽牛肉麵" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "龍記搶鍋麵", dish: "麵食", address: "台北市中正區衡陽路84巷5號", link: "https://www.google.com/maps/search/?api=1&query=龍記搶鍋麵" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "西門楊排骨酥麵", dish: "排骨酥麵", address: "台北市萬華區漢口街二段17號", link: "https://www.google.com/maps/search/?api=1&query=楊排骨酥麵+西門" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "萍姐酸菜麵", dish: "酸菜麵", address: "台北市萬華區漢口街二段80號", link: "https://www.google.com/maps/search/?api=1&query=萬華酸菜麵" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "阿伯蛋包麵", dish: "麵食", address: "台北市萬華區雙園街88號", link: "https://www.google.com/maps/search/?api=1&query=阿伯蛋包麵" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "大慶麵店", dish: "麵食", address: "台北市信義區莊敬路325巷50號(莊敬店)", link: "https://www.google.com/maps/search/?api=1&query=大慶麵店+台北" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "勞碌命鍋燒意麵", dish: "辛鍋燒意麵", address: "台北市中山區吉林路243號", link: "https://www.google.com/maps/search/?api=1&query=勞碌命鍋燒意麵" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "凱古早味鍋燒麵", dish: "鍋燒麵", address: "台北市松山區八德路二段366巷25號", link: "https://www.google.com/maps/search/?api=1&query=凱古早味鍋燒麵" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "林文必涼麵", dish: "涼麵/雞排", address: "台北市中山區大直街38號", link: "https://www.google.com/maps/search/?api=1&query=林文必涼麵" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "錢櫃", dish: "牛肉麵/排骨飯", address: "台北市林森北路312號(以林森店為例)", link: "https://www.google.com/maps/search/?api=1&query=錢櫃林森店" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "巧之味水餃", dish: "水餃", address: "台北市中正區濟南路二段6號", link: "https://www.google.com/maps/search/?api=1&query=巧之味手工水餃+濟南店" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "北大荒水餃", dish: "水餃", address: "台北市南港區南港路一段201號", link: "https://www.google.com/maps/search/?api=1&query=北大荒水餃店" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "福餃", dish: "煎餃", address: "台北市大安區信義路四段265巷27號", link: "https://www.google.com/maps/search/?api=1&query=福餃小館" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "八方雲集", dish: "鍋貼", address: "台北市北投區明德路107號(明德站店)", link: "https://www.google.com/maps/search/?api=1&query=八方雲集+明德" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "阿財鍋貼", dish: "鍋貼", address: "台北市北投區裕民一路40巷5號", link: "https://www.google.com/maps/search/?api=1&query=阿財鍋貼+北投" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "頂好紫琳", dish: "鍋貼/綠豆湯", address: "台北市大安區忠孝東路四段97號B1", link: "https://www.google.com/maps/search/?api=1&query=頂好紫琳蒸餃館" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "餃子樂", dish: "餃子類", address: "台北市大安區復興南路一段263號(東豐店)", link: "https://www.google.com/maps/search/?api=1&query=餃子樂" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "天天利", dish: "蘿蔔糕/小吃", address: "台北市萬華區漢中街32巷1號", link: "https://www.google.com/maps/search/?api=1&query=天天利美食坊" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "店小二", dish: "滷肉飯", address: "新北市三重區大同北路27號", link: "https://www.google.com/maps/search/?api=1&query=店小二魯肉飯" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "許家莊", dish: "滷肉飯", address: "新北市中和區莒光路117號", link: "https://www.google.com/maps/search/?api=1&query=許家莊魯肉飯" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "鬍鬚張滷肉飯", dish: "滷肉飯", address: "台北市大同區寧夏路62號(美食文化館)", link: "https://www.google.com/maps/search/?api=1&query=鬍鬚張滷肉飯" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "溫州餛飩麵", dish: "麵食", address: "台北市大安區忠孝東路四段146巷1號(老虎醬溫州大餛飩)", link: "https://www.google.com/maps/search/?api=1&query=老虎醬溫州大餛飩" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "天津雞肉飯", dish: "雞肉飯", address: "台北市中山區天津街63號(天下麵)", link: "https://www.google.com/maps/search/?api=1&query=天津街+雞肉飯" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "鑫吉野烤肉飯", dish: "烤肉飯", address: "台北市信義區松山路188號(松山店)", link: "https://www.google.com/maps/search/?api=1&query=鑫吉野烤肉飯" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "深夜未歸", dish: "炒飯", address: "台北市松山區八德路三段12巷51弄1號", link: "https://www.google.com/maps/search/?api=1&query=深夜未歸" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "府城肉粽", dish: "肉粽", address: "台北市大安區信義路三段(肉粽泰Tai)", link: "https://www.google.com/maps/search/?api=1&query=府城肉粽+台北" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "老童小吃部", dish: "小吃/麵食", address: "新北市三重區長元街54號", link: "https://www.google.com/maps/search/?api=1&query=老童小吃部" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "阜杭豆漿", dish: "傳統早餐", address: "台北市中正區忠孝東路一段108號2樓", link: "https://www.google.com/maps/search/?api=1&query=阜杭豆漿" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "味鼎早餐", dish: "傳統早餐", address: "台北市中山區龍江路21巷3號", link: "https://www.google.com/maps/search/?api=1&query=味鼎蛋餅" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "威美早餐店", dish: "蛋餅", address: "台北市信義區莊敬路381號", link: "https://www.google.com/maps/search/?api=1&query=威美早餐店" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "中國豆漿", dish: "乾麵", address: "台北市松山區寧安街7巷1號", link: "https://www.google.com/maps/search/?api=1&query=中國豆漿" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "大稻埕慈聖宮美食街", dish: "各式小吃", address: "台北市大同區保安街49巷17號", link: "https://www.google.com/maps/search/?api=1&query=大稻埕慈聖宮美食街" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "35年福州魚丸老店(佳興)", dish: "魚丸", address: "台北市中正區汀州路二段240號", link: "https://www.google.com/maps/search/?api=1&query=佳興魚丸店" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "門前隱味牛肉麵", dish: "麻辣牛肉麵", address: "新北市三重區大同北路43號", link: "https://www.google.com/maps/search/?api=1&query=門前隱味牛肉麵" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "明水397食堂", dish: "台式食堂", address: "台北市中山區北安路595巷20弄2弄1號", link: "https://www.google.com/maps/search/?api=1&query=明水397食堂" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "欣葉台菜", dish: "台菜", address: "台北市中山區雙城街34之1號(創始店)", link: "https://www.google.com/maps/search/?api=1&query=欣葉台菜+創始店" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "富錦樹台菜香檳", dish: "高檔台菜", address: "台北市松山區敦化北路199巷17號", link: "https://www.google.com/maps/search/?api=1&query=富錦樹台菜香檳" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "金蓬萊", dish: "台菜", address: "台北市士林區天母東路101號", link: "https://www.google.com/maps/search/?api=1&query=金蓬萊遵古台菜" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "喝一杯餐廳", dish: "台菜", address: "台北市大安區信義路四段(周邊海產店)", link: "https://www.google.com/maps/search/?api=1&query=信義路+喝一杯" },
+        { cat: "🍜 麵食 / 牛肉麵 / 小吃 / 傳統台菜", name: "松竹園", dish: "合菜/土雞", address: "台北市士林區建業路30號", link: "https://www.google.com/maps/search/?api=1&query=松竹園" },
+
+        // === 火鍋 / 麻辣鍋 / 羊肉爐 ===
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "黑武士", dish: "麻辣鍋/芋頭排骨鍋", address: "台北市大安區東豐街65號", link: "https://www.google.com/maps/search/?api=1&query=黑武士特色老火鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "橘色", dish: "涮涮鍋", address: "台北市大安區大安路一段135號B1(一館)", link: "https://www.google.com/maps/search/?api=1&query=橘色涮涮屋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "但馬家", dish: "涮涮鍋", address: "台北市松山區敦化北路166號5樓", link: "https://www.google.com/maps/search/?api=1&query=但馬家涮涮鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "銅花", dish: "精緻火鍋", address: "新北市蘆洲區集賢路401號B1", link: "https://www.google.com/maps/search/?api=1&query=銅花精緻涮涮鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "自然風", dish: "涮涮鍋", address: "台北市大安區市民大道四段41號", link: "https://www.google.com/maps/search/?api=1&query=自然風涮涮鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "市民大道", dish: "涮涮鍋", address: "台北市松山區延吉街50號", link: "https://www.google.com/maps/search/?api=1&query=市民大道涮涮鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "璞膳", dish: "頂級火鍋", address: "台北市大安區敦化南路二段81巷29號", link: "https://www.google.com/maps/search/?api=1&query=璞膳頂級火鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "海峽會", dish: "頂級火鍋", address: "台北市松山區敦化北路167號B1", link: "https://www.google.com/maps/search/?api=1&query=海峽會" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "撈王", dish: "鍋物", address: "台北市信義區松壽路12號9樓", link: "https://www.google.com/maps/search/?api=1&query=撈王鍋物料理" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "鍋無敵", dish: "冷藏肉專門", address: "台北市松山區八德路二段366巷27號", link: "https://www.google.com/maps/search/?api=1&query=冷藏肉專門+鍋無敵" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "野人", dish: "涮涮鍋", address: "台北市松山區市民大道四段241號", link: "https://www.google.com/maps/search/?api=1&query=野人Shabu" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "合", dish: "Shabu", address: "台北市信義區松仁路28號4樓", link: "https://www.google.com/maps/search/?api=1&query=合.shabu" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "囍聚", dish: "精緻鍋物", address: "台北市大安區光復南路72巷7弄17號", link: "https://www.google.com/maps/search/?api=1&query=囍聚精緻鍋物" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "詹記", dish: "麻辣鍋", address: "台北市大安區和平東路三段60號(敦南店)", link: "https://www.google.com/maps/search/?api=1&query=詹記麻辣火鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "海底撈", dish: "麻辣鍋", address: "台北市信義區松壽路12號6樓(信義店)", link: "https://www.google.com/maps/search/?api=1&query=海底撈火鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "鼎王", dish: "麻辣鍋", address: "台北市松山區光復北路89號(光復店)", link: "https://www.google.com/maps/search/?api=1&query=鼎王麻辣鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "麻神", dish: "麻辣鍋", address: "台北市松山區南京東路五段8號3樓", link: "https://www.google.com/maps/search/?api=1&query=麻神麻辣火鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "老四川", dish: "麻辣鍋", address: "台北市中山區長安東路二段112號(長安店)", link: "https://www.google.com/maps/search/?api=1&query=老四川巴蜀麻辣燙" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "史記", dish: "精緻鴛鴦鍋", address: "台北市中山區民生東路二段62號", link: "https://www.google.com/maps/search/?api=1&query=史記精緻鴛鴦鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "這一鍋", dish: "麻辣鍋", address: "台北市中山區中山北路三段31號(中山北店)", link: "https://www.google.com/maps/search/?api=1&query=這一鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "問鼎", dish: "麻辣鍋", address: "台北市大安區忠孝東路四段152號2樓", link: "https://www.google.com/maps/search/?api=1&query=問鼎皇上吉祥宮廷火鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "太和殿", dish: "麻辣鍋", address: "台北市大安區信義路四段315號", link: "https://www.google.com/maps/search/?api=1&query=太和殿麻辣火鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "橋頭", dish: "麻辣鍋", address: "台北市大安區敦化南路一段157號2樓", link: "https://www.google.com/maps/search/?api=1&query=橋頭麻辣火鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "寬巷子", dish: "麻辣鍋", address: "台北市士林區中山北路五段505巷22號", link: "https://www.google.com/maps/search/?api=1&query=寬巷子鍋品美食" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "藍記", dish: "麻辣鍋", address: "台北市中正區金山南路一段19號", link: "https://www.google.com/maps/search/?api=1&query=藍記麻辣火鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "史大華", dish: "麻辣鍋", address: "台北市大安區安和路二段209巷2號", link: "https://www.google.com/maps/search/?api=1&query=史大華精緻鴛鴦鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "牛琅", dish: "溫體牛火鍋", address: "台北市松山區八德路三段74巷41號", link: "https://www.google.com/maps/search/?api=1&query=牛琅溫體牛火鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "鼎旺", dish: "麻辣鍋", address: "台北市大安區大安路一段251號", link: "https://www.google.com/maps/search/?api=1&query=鼎旺麻辣鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "小成都", dish: "麻辣鍋", address: "台北市大安區(搜尋小成都麻辣)", link: "https://www.google.com/maps/search/?api=1&query=小成都+麻辣鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "富馨園", dish: "酸菜白肉鍋", address: "新北市中和區民德路(富馨園海鮮餐館)", link: "https://www.google.com/maps/search/?api=1&query=富馨園" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "石·撈", dish: "麻辣火鍋", address: "台北市中山區松江路95-1號3樓", link: "https://www.google.com/maps/search/?api=1&query=石撈麻辣鴛鴦鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "麻辣純萃", dish: "鴨血臭豆腐", address: "新北市蘆洲區成功路131號旁", link: "https://www.google.com/maps/search/?api=1&query=麻辣純萃養生鴨血臭豆腐" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "天香大智街", dish: "麻辣鴨血", address: "新北市三重區大智街", link: "https://www.google.com/maps/search/?api=1&query=天香麻辣+三重" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "牛總", dish: "溫體牛肉鍋", address: "台北市中山區吉林路314號", link: "https://www.google.com/maps/search/?api=1&query=牛總涮牛肉" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "粥起 粥底火鍋熱炒", dish: "粥底火鍋", address: "台北市中山區長安東路一段47號", link: "https://www.google.com/maps/search/?api=1&query=粥起+粥底火鍋" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "如嬌 花膠雞鍋物", dish: "花膠雞湯鍋", address: "台北市中山區民權東路三段60巷9號", link: "https://www.google.com/maps/search/?api=1&query=如嬌+花膠雞鍋物" },
+        { cat: "🥘 火鍋 / 麻辣鍋 / 羊肉爐", name: "如嫦 卜卜蜆港式雞煲", dish: "港式雞煲", address: "台北市大安區敦化南路二段63巷53弄2號", link: "https://www.google.com/maps/search/?api=1&query=如嫦+卜卜蜆港式雞煲" },
+
+        // === 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉 ===
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "麒麟拉麵", dish: "拉麵", address: "台北市中山區中山北路二段137巷1弄28號", link: "https://www.google.com/maps/search/?api=1&query=麒麟拉麵" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "煙幕府", dish: "拉麵/炸豬排飯", address: "新北市三重區三和路三段162號", link: "https://www.google.com/maps/search/?api=1&query=煙幕府" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "柑橘shinn", dish: "拉麵", address: "台北市大安區仁愛路四段228-6號", link: "https://www.google.com/maps/search/?api=1&query=柑橘Shinn" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "博多幸龍拉麵", dish: "拉麵", address: "台北市松山區八德路二段366巷16號", link: "https://www.google.com/maps/search/?api=1&query=博多幸龍拉麵" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "雞二拉麵", dish: "拉麵", address: "台北市大安區文昌街30號", link: "https://www.google.com/maps/search/?api=1&query=雞二拉麵" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "鬼金棒", dish: "辣麻味噌拉麵", address: "台北市中山區中山北路一段92號", link: "https://www.google.com/maps/search/?api=1&query=辣麻味噌拉麵+鬼金棒" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "醉心拉麵", dish: "拉麵", address: "新北市永和區中正路632號", link: "https://www.google.com/maps/search/?api=1&query=醉心拉麵" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "麵框框", dish: "拉麵", address: "台北市信義區莊敬路277號(依分店搜尋)", link: "https://www.google.com/maps/search/?api=1&query=麵框框拉麵食堂" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "小豆島烏龍麵", dish: "烏龍麵", address: "台北市北投區石牌路一段166巷94號", link: "https://www.google.com/maps/search/?api=1&query=小豆島烏龍麵" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "KATSU鑫熟成豬排", dish: "豬排蓋飯", address: "台北市大同區南京西路64巷16-3號", link: "https://www.google.com/maps/search/?api=1&query=KATSU鑫熟成豬排蓋飯" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "伊勢路勝勢豬排", dish: "日式炸豬排", address: "台北市大安區忠孝東路三段300號10樓(SOGO復興)", link: "https://www.google.com/maps/search/?api=1&query=伊勢路勝勢豬排" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "富士豬排", dish: "日式豬排", address: "台北市松山區健康路50號", link: "https://www.google.com/maps/search/?api=1&query=富士豬排" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "金奇日式漢堡排", dish: "漢堡排定食", address: "台北市中山區林森北路279號", link: "https://www.google.com/maps/search/?api=1&query=金奇日式漢堡排" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "南方漁場", dish: "生魚片丼飯", address: "台北市信義區松信路208號", link: "https://www.google.com/maps/search/?api=1&query=南方漁場" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "Kitchen Island 中島", dish: "日式家庭料理", address: "台北市大安區忠孝東路三段276巷12號", link: "https://www.google.com/maps/search/?api=1&query=Kitchen+Island+中島" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "稲町家香料咖哩", dish: "香料咖哩/豬排", address: "台北市中山區中山北路二段42巷20號", link: "https://www.google.com/maps/search/?api=1&query=稲町家香料咖哩" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "初魚", dish: "無菜單鐵板燒/日料", address: "台北市大安區泰順街2-2號(創始店)", link: "https://www.google.com/maps/search/?api=1&query=初魚料亭" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "三井", dish: "高級日料", address: "台北市中山區農安街30號", link: "https://www.google.com/maps/search/?api=1&query=三井日本料理" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "成海", dish: "高級Omakase", address: "台北市大安區敦化南路二段63巷53弄3號", link: "https://www.google.com/maps/search/?api=1&query=成海壽司" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "Ukai", dish: "鐵板燒/割烹", address: "台北市信義區松智路17號46樓", link: "https://www.google.com/maps/search/?api=1&query=The+Ukai+Taipei" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "鮨天本", dish: "壽司Omakase", address: "台北市大安區仁愛路四段371號", link: "https://www.google.com/maps/search/?api=1&query=鮨天本" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "壽司芳", dish: "創意日料", address: "台北市大安區忠孝東路四段216巷19弄12號", link: "https://www.google.com/maps/search/?api=1&query=壽司芳" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "壽司謙", dish: "壽司Omakase", address: "台北市大安區仁愛路四段", link: "https://www.google.com/maps/search/?api=1&query=壽司謙" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "Adachi 足立壽司", dish: "壽司", address: "台北市信義區莊敬路239巷12號", link: "https://www.google.com/maps/search/?api=1&query=足立壽司" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "一期一會", dish: "壽司", address: "台北市松山區長春路438號", link: "https://www.google.com/maps/search/?api=1&query=一期一會+壽司" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "牛壽司", dish: "壽司", address: "台北市中山區新生北路一段150號", link: "https://www.google.com/maps/search/?api=1&query=牛壽司" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "游壽司", dish: "壽司", address: "台北市大安區麗水街7巷7號", link: "https://www.google.com/maps/search/?api=1&query=游壽司" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "允壽司", dish: "壽司", address: "台北市大安區延吉街160巷9號", link: "https://www.google.com/maps/search/?api=1&query=允壽司" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "匠壽司", dish: "壽司", address: "台北市中山區建國北路一段68號", link: "https://www.google.com/maps/search/?api=1&query=匠壽司" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "謙安和", dish: "壽司", address: "台北市大安區安和路一段127巷4號", link: "https://www.google.com/maps/search/?api=1&query=謙安和" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "匠樂", dish: "壽司", address: "台北市大安區四維路52巷31號", link: "https://www.google.com/maps/search/?api=1&query=匠樂割烹壽司" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "吉兆", dish: "壽司", address: "台北市大安區忠孝東路四段181巷48號", link: "https://www.google.com/maps/search/?api=1&query=吉兆割烹壽司" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "祥雲龍吟", dish: "割烹", address: "台北市中山區樂群三路301號", link: "https://www.google.com/maps/search/?api=1&query=祥雲龍吟" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "十兵衛", dish: "壽司", address: "台北市大安區安和路二段23巷5號", link: "https://www.google.com/maps/search/?api=1&query=壽司十兵衛" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "丸本陣", dish: "壽司", address: "台北市信義區忠孝東路五段68號45樓", link: "https://www.google.com/maps/search/?api=1&query=丸本陣" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "平淡天真", dish: "壽司", address: "台北市松山區敦化南路一段235-2號", link: "https://www.google.com/maps/search/?api=1&query=平淡天真" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "逸鮮棧", dish: "壽司", address: "台北市信義區忠孝東路四段500號之5", link: "https://www.google.com/maps/search/?api=1&query=逸鮮棧" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "SASA笹鮨", dish: "壽司", address: "台北市中山區中山北路二段42巷6號", link: "https://www.google.com/maps/search/?api=1&query=SASA笹鮨" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "高玉", dish: "壽司", address: "台北市中山區建國北路一段92巷8號", link: "https://www.google.com/maps/search/?api=1&query=高玉日本料理" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "發肉燒肉", dish: "燒肉", address: "台北市松山區敦化北路4巷56號", link: "https://www.google.com/maps/search/?api=1&query=發肉燒肉餐酒" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "樂軒", dish: "和牛燒肉", address: "台北市大安區仁愛路四段91巷9號", link: "https://www.google.com/maps/search/?api=1&query=樂軒和牛專門店" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "老乾杯", dish: "和牛燒肉", address: "台北市信義區松壽路9號8樓(信義店)", link: "https://www.google.com/maps/search/?api=1&query=老乾杯" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "大腕", dish: "燒肉", address: "台北市中山區敬業二路199號5樓", link: "https://www.google.com/maps/search/?api=1&query=大腕燒肉專門店" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "胡同", dish: "燒肉", address: "台北市大安區敦化南路一段161巷17號(1號店)", link: "https://www.google.com/maps/search/?api=1&query=胡同燒肉" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "油花燒肉", dish: "燒肉", address: "台北市大安區敦化南路二段63巷53弄7號", link: "https://www.google.com/maps/search/?api=1&query=油花迴轉吧燒肉" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "無敵", dish: "炭火燒肉", address: "台北市松山區市民大道四段183號", link: "https://www.google.com/maps/search/?api=1&query=無敵炭火燒肉" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "犇", dish: "鐵板燒/燒肉", address: "台北市大安區安和路一段102巷2號", link: "https://www.google.com/maps/search/?api=1&query=犇鐵板燒" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "京東燒肉", dish: "燒肉", address: "台北市中山區松江路90巷3之1號", link: "https://www.google.com/maps/search/?api=1&query=京東燒肉專門店" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "舌鼓燒肉", dish: "燒肉", address: "台北市中山區建國北路二段92號", link: "https://www.google.com/maps/search/?api=1&query=舌鼓燒肉" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "粹火", dish: "無菜單燒肉", address: "台北市大安區延吉街131巷37號", link: "https://www.google.com/maps/search/?api=1&query=粹火日式無菜單燒肉" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "秋吉", dish: "串燒", address: "台北市中山區林森北路502號(林森店)", link: "https://www.google.com/maps/search/?api=1&query=秋吉串燒" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "一鹭炭火", dish: "串燒", address: "台北市中山區民權東路二段152巷1號", link: "https://www.google.com/maps/search/?api=1&query=一鹭炭火肉食" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "串場", dish: "串燒", address: "台北市大安區忠孝東路四段223巷52號", link: "https://www.google.com/maps/search/?api=1&query=串場居酒屋" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "八兵衛", dish: "串燒", address: "台北市信義區松高路19號", link: "https://www.google.com/maps/search/?api=1&query=八兵衛博多串燒" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "吳留手", dish: "串燒", address: "台北市大安區麗水街5之9號(麗水店)", link: "https://www.google.com/maps/search/?api=1&query=吳留手串燒居酒屋" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "鳥家", dish: "串燒", address: "台北市大安區忠孝東路四段223巷46號", link: "https://www.google.com/maps/search/?api=1&query=鳥家串燒居酒屋" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "DOZO", dish: "居酒屋", address: "台北市大安區光復南路102號", link: "https://www.google.com/maps/search/?api=1&query=DOZO創作和食居酒屋" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "Kiktori (紀鳥)", dish: "串燒", address: "台北市中山區林森北路85巷14號", link: "https://www.google.com/maps/search/?api=1&query=紀鳥燒鳥居酒屋" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "炭夕 炭火小料理", dish: "串燒/居酒屋", address: "台北市大安區忠孝東路四段223巷75號1樓", link: "https://www.google.com/maps/search/?api=1&query=炭夕炭火小料理" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "山里日本料理", dish: "鐵板燒/會席", address: "台北市中山區南京東路一段9號", link: "https://www.google.com/maps/search/?api=1&query=山里日本料理" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "魚貫鐵板燒", dish: "鐵板燒", address: "台北市中山區林森北路622號", link: "https://www.google.com/maps/search/?api=1&query=魚貫鐵板燒" },
+        { cat: "🍣 日式料理 / 拉麵 / 壽司 / 豬排 / 燒肉", name: "佳奇鐵板燒", dish: "鐵板燒", address: "新北市三重區正義北路312號", link: "https://www.google.com/maps/search/?api=1&query=佳奇鐵板燒" },
+
+        // === 義式 / 西式 / 披薩 / 漢堡 / 早午餐 / 餐酒館 ===
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "Pasta&Co", dish: "義大利麵", address: "台北市中山區南京東路三段9號", link: "https://www.google.com/maps/search/?api=1&query=Pasta%26Co" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "螺絲瑪麗義麵坊", dish: "義大利麵", address: "台北市中山區南京西路12巷13弄9號", link: "https://www.google.com/maps/search/?api=1&query=螺絲瑪麗義麵坊" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "嵐迪義大利麵", dish: "義大利麵", address: "台北市大安區復興南路一段107巷25-3號", link: "https://www.google.com/maps/search/?api=1&query=嵐迪義大利麵" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "不萊梅義大利麵", dish: "義大利麵", address: "台北市士林區文林路514-1號(士林店)", link: "https://www.google.com/maps/search/?api=1&query=Bremen不萊梅義大利麵" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "花嘴廚房", dish: "義大利麵/早午餐", address: "台北市萬華區昆明街214-1號", link: "https://www.google.com/maps/search/?api=1&query=花嘴廚房" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "FANCY PASTA", dish: "義大利麵", address: "台北市松山區八德路三段12巷51弄1號", link: "https://www.google.com/maps/search/?api=1&query=FANCY+PASTA" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "PIZZAROUND 比薩斜躺", dish: "披薩", address: "台北市大安區延吉街239號", link: "https://www.google.com/maps/search/?api=1&query=PIZZAROUND+比薩斜躺" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "師大佬披薩店", dish: "披薩", address: "台北市大安區師大路", link: "https://www.google.com/maps/search/?api=1&query=師大佬披薩店" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "150 Pizza", dish: "披薩", address: "台北市(義式Pizza名店)", link: "https://www.google.com/maps/search/?api=1&query=150+Pizza" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "Salt&Stone", dish: "義式/披薩", address: "台北市信義區市府路45號4樓", link: "https://www.google.com/maps/search/?api=1&query=Salt%26Stone" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "ALLEZ BISTRO 來酒館", dish: "餐酒館", address: "台北市松山區敦化北路155巷117號", link: "https://www.google.com/maps/search/?api=1&query=ALLEZ+BISTRO+來酒館" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "醉好Another Round", dish: "餐酒館", address: "台北市大安區大安路一段19巷13號", link: "https://www.google.com/maps/search/?api=1&query=醉好Another+Round" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "imbibe", dish: "餐酒館/酒吧", address: "台北市大安區光復南路260號", link: "https://www.google.com/maps/search/?api=1&query=imbibe+taipei" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "Asylum", dish: "餐酒館", address: "台北市大安區復興南路一段219巷10號", link: "https://www.google.com/maps/search/?api=1&query=Asylum+Taipei" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "麗芳老樓", dish: "義式餐酒館", address: "台北市中山區雙城街18巷15號", link: "https://www.google.com/maps/search/?api=1&query=麗芳老樓" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "26a.mrestaurant", dish: "義式與日式融合", address: "台北市大安區和平東路一段250巷26號", link: "https://www.google.com/maps/search/?api=1&query=26a.mrestaurant" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "人間半醒", dish: "台式餐酒館", address: "台北市中山區吉林路125號", link: "https://www.google.com/maps/search/?api=1&query=人間半醒" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "Hi MATE", dish: "澳式早午餐", address: "台北市士林區前港街17號", link: "https://www.google.com/maps/search/?api=1&query=Hi+MATE" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "MERCER BRUNCH", dish: "早午餐", address: "台北市大安區(搜尋日本來台名店)", link: "https://www.google.com/maps/search/?api=1&query=MERCER+BRUNCH+台北" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "花嶼輕食館", dish: "輕食早午餐", address: "台北市士林區中正路235巷9號", link: "https://www.google.com/maps/search/?api=1&query=花嶼輕食館" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "No.5_bagels", dish: "貝果三明治", address: "台北市信義區松勤街", link: "https://www.google.com/maps/search/?api=1&query=No.5_bagels" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "waku waku burger", dish: "漢堡", address: "台北市信義區市府路45號(101店)", link: "https://www.google.com/maps/search/?api=1&query=waku+waku+burger+101" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "漢堡時鐘", dish: "漢堡", address: "台北市士林區中山北路六段", link: "https://www.google.com/maps/search/?api=1&query=漢堡時鐘" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "papa Kevin’s", dish: "美式烤肉", address: "台北市中山區民權東路二段152巷6弄1號", link: "https://www.google.com/maps/search/?api=1&query=papa+Kevin’s+Barbecue" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "Bogart's Smokehouse", dish: "美式木柴煙燻屋", address: "台北市南港區南港路一段255號", link: "https://www.google.com/maps/search/?api=1&query=Bogart's+Smokehouse+Taipei" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "巴獅子德國豬腳", dish: "德國豬腳", address: "台北市大安區敦化南路二段63巷19號", link: "https://www.google.com/maps/search/?api=1&query=巴獅子德國豬腳" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "和牛47", dish: "頂級和牛三明治", address: "台北市信義區松智路17號47樓", link: "https://www.google.com/maps/search/?api=1&query=和牛47" },
+        { cat: "🍝 義式 / 西式 / 披薩 / 漢堡 / 早午餐", name: "Beefking", dish: "和牛料理", address: "台北市信義區松壽路12號", link: "https://www.google.com/maps/search/?api=1&query=Beefking+台北" },
+
+        // === 中式料理 / 港式 / 烤鴨 / 海鮮快炒 ===
+        { cat: "🥢 中式料理 / 港式 / 烤鴨 / 海鮮快炒", name: "鼎泰豐", dish: "小籠包/中麵", address: "台北市信義區市府路45號B1(台北101店)", link: "https://www.google.com/maps/search/?api=1&query=鼎泰豐+台北101店" },
+        { cat: "🥢 中式料理 / 港式 / 烤鴨 / 海鮮快炒", name: "五草車", dish: "中華食麵", address: "台北市中正區南昌路二段188號", link: "https://www.google.com/maps/search/?api=1&query=五草車中華食麵" },
+        { cat: "🥢 中式料理 / 港式 / 烤鴨 / 海鮮快炒", name: "驥園", dish: "雞湯", address: "台北市大安區敦化南路一段324號", link: "https://www.google.com/maps/search/?api=1&query=驥園川菜餐廳" },
+        { cat: "🥢 中式料理 / 港式 / 烤鴨 / 海鮮快炒", name: "新葡苑", dish: "川粵菜", address: "台北市中山區中山北路二段24-3號(中山店)", link: "https://www.google.com/maps/search/?api=1&query=新葡苑" },
+        { cat: "🥢 中式料理 / 港式 / 烤鴨 / 海鮮快炒", name: "山海樓", dish: "米其林台菜", address: "台北市中正區仁愛路二段94號", link: "https://www.google.com/maps/search/?api=1&query=山海樓" },
+        { cat: "🥢 中式料理 / 港式 / 烤鴨 / 海鮮快炒", name: "夜上海", dish: "米其林中餐", address: "台北市信義區松高路19號5樓", link: "https://www.google.com/maps/search/?api=1&query=夜上海+台北" },
+        { cat: "🥢 中式料理 / 港式 / 烤鴨 / 海鮮快炒", name: "文華東方雅閣", dish: "飯店粵菜", address: "台北市松山區敦化北路166號3樓", link: "https://www.google.com/maps/search/?api=1&query=雅閣中餐廳" },
+        { cat: "🥢 中式料理 / 港式 / 烤鴨 / 海鮮快炒", name: "辰園", dish: "港式飲茶/粵菜", address: "台北市中正區忠孝東路一段12號B1", link: "https://www.google.com/maps/search/?api=1&query=辰園+台北喜來登大飯店" },
+        { cat: "🥢 中式料理 / 港式 / 烤鴨 / 海鮮快炒", name: "鳳城燒臘", dish: "燒臘", address: "台北市大安區新生南路三段58之3號", link: "https://www.google.com/maps/search/?api=1&query=鳳城燒臘粵菜" },
+        { cat: "🥢 中式料理 / 港式 / 烤鴨 / 海鮮快炒", name: "魚紅苑川菜餐廳", dish: "川菜", address: "台北市中山區中山北路二段59巷46號", link: "https://www.google.com/maps/search/?api=1&query=魚紅苑重慶烤魚" },
+        { cat: "🥢 中式料理 / 港式 / 烤鴨 / 海鮮快炒", name: "小林海產", dish: "海產熱炒", address: "台北市大安區光復南路574-1號", link: "https://www.google.com/maps/search/?api=1&query=小林海產" },
+        { cat: "🥢 中式料理 / 港式 / 烤鴨 / 海鮮快炒", name: "先進海產店", dish: "海產熱炒", address: "台北市松山區延吉街23巷5號", link: "https://www.google.com/maps/search/?api=1&query=先進海產店" },
+        { cat: "🥢 中式料理 / 港式 / 烤鴨 / 海鮮快炒", name: "心潮飯店", dish: "創意台菜", address: "台北市信義區忠孝東路五段68號2樓", link: "https://www.google.com/maps/search/?api=1&query=心潮飯店" },
+
+        // === 韓式 / 泰式 / 越式 / 印度 / 其他亞洲料理 ===
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "金宴火爐", dish: "韓式烤肉", address: "台北市大安區", link: "https://www.google.com/maps/search/?api=1&query=金宴火爐" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "梨谷 韓國料理", dish: "韓式料理", address: "台北市信義區忠孝東路五段699號", link: "https://www.google.com/maps/search/?api=1&query=梨谷+韓式鐵板炭火烤肉" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "膳 식사", dish: "韓式料理", address: "新北市中和區中和路378巷23號", link: "https://www.google.com/maps/search/?api=1&query=膳식사韓式料理" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "韓老二", dish: "韓式烤肉", address: "台北市大安區復興南路一段107巷32號", link: "https://www.google.com/maps/search/?api=1&query=韓老二韓國烤肉" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "三元花園", dish: "韓式烤肉", address: "台北市內湖區瑞光路188巷43號", link: "https://www.google.com/maps/search/?api=1&query=三元花園韓式餐廳" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "滋滋咕嚕", dish: "韓式烤肉", address: "台北市大安區敦化南路一段160巷32號", link: "https://www.google.com/maps/search/?api=1&query=滋滋咕嚕" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "HoneyPig", dish: "韓式烤肉", address: "台北市信義區信義路四段415號之3", link: "https://www.google.com/maps/search/?api=1&query=Honey+Pig+Restaurant" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "MapleTree", dish: "韓式烤肉", address: "台北市大安區光復南路585號", link: "https://www.google.com/maps/search/?api=1&query=Maple+Tree+House+楓樹韓國烤肉" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "Meat Love", dish: "韓式烤肉", address: "台北市信義區信義路四段468號", link: "https://www.google.com/maps/search/?api=1&query=Meat+Love+橡木炭火韓國烤肉" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "娘子", dish: "韓式烤肉", address: "台北市大安區市民大道四段173號", link: "https://www.google.com/maps/search/?api=1&query=娘子韓食" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "八越河粉", dish: "越式河粉", address: "台北市松山區南京東路五段250巷2弄24號", link: "https://www.google.com/maps/search/?api=1&query=八越河粉" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "老麵攤", dish: "泰式船麵", address: "台北市中山區南京東路二段21巷24號", link: "https://www.google.com/maps/search/?api=1&query=老麵攤" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "象廚", dish: "泰式料理", address: "台北市信義區松仁路153號", link: "https://www.google.com/maps/search/?api=1&query=象廚泰式料理" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "雲城泰式料理", dish: "泰式料理", address: "台北市松山區復興北路231巷2號", link: "https://www.google.com/maps/search/?api=1&query=雲城泰式料理" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "哈泰 Hot Thai", dish: "泰式", address: "台北市中山區中山北路二段183巷2-4號2樓", link: "https://www.google.com/maps/search/?api=1&query=哈泰+泰式料理" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "表哥私房菜", dish: "雲南泰式", address: "新北市中和區信義街", link: "https://www.google.com/maps/search/?api=1&query=表哥私房菜" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "雲南婆婆", dish: "雲南料理", address: "新北市永和區大新街12號", link: "https://www.google.com/maps/search/?api=1&query=雲南婆婆滇緬小吃" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "芸妞妞米干", dish: "雲南米干", address: "台北市內湖區內湖路一段323巷4弄4號", link: "https://www.google.com/maps/search/?api=1&query=芸妞妞米干" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "好運來亞洲咖哩屋", dish: "印度咖哩", address: "新北市中和區忠孝街", link: "https://www.google.com/maps/search/?api=1&query=好運來亞洲咖哩屋" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "番紅花印度料理", dish: "印度料理", address: "台北市士林區天母東路38之6號", link: "https://www.google.com/maps/search/?api=1&query=番紅花印度美饌" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "磐石坊", dish: "印尼料理", address: "台北市大安區樂利路15號", link: "https://www.google.com/maps/search/?api=1&query=磐石坊" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "小螺波", dish: "螺螄粉", address: "新北市永和區永和路二段68號(永和店)", link: "https://www.google.com/maps/search/?api=1&query=小螺波" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "Pico pico", dish: "秘魯料理", address: "台北市大安區安和路一段102巷28號", link: "https://www.google.com/maps/search/?api=1&query=Pico+Pico" },
+        { cat: "🌶️ 韓式 / 泰式 / 越式 / 印度 / 亞洲料理", name: "公館越南法國麵包", dish: "越式小吃", address: "台北市中正區羅斯福路四段136巷1弄11號", link: "https://www.google.com/maps/search/?api=1&query=公館越南法國麵包" },
+
+        // === 蔬食 / 素食餐廳 ===
+        { cat: "🥦 蔬食 / 素食餐廳", name: "BaganHood", dish: "蔬食餐酒館", address: "台北市信義區忠孝東路四段553巷46弄11號", link: "https://www.google.com/maps/search/?api=1&query=BaganHood+蔬食餐酒館" },
+        { cat: "🥦 蔬食 / 素食餐廳", name: "Miacucina", dish: "義式蔬食", address: "台北市大安區復興南路一段107巷11號(復興店)", link: "https://www.google.com/maps/search/?api=1&query=Miacucina" },
+        { cat: "🥦 蔬食 / 素食餐廳", name: "養心茶樓", dish: "蔬食飲茶", address: "台北市中山區松江路128號2樓", link: "https://www.google.com/maps/search/?api=1&query=養心茶樓" },
+        { cat: "🥦 蔬食 / 素食餐廳", name: "Peppa", dish: "蔬食海鮮餐酒", address: "台北市松山區興安街218號", link: "https://www.google.com/maps/search/?api=1&query=Peppa+Taipei" },
+
+        // === 甜點 / 咖啡廳 / 飲料 / 炸物 ===
+        { cat: "🍰 甜點 / 咖啡廳 / 飲料 / 炸物", name: "On the road", dish: "開心果冰淇淋", address: "台北市士林區忠誠路二段136號", link: "https://www.google.com/maps/search/?api=1&query=On+the+Road+義式手工冰淇淋" },
+        { cat: "🍰 甜點 / 咖啡廳 / 飲料 / 炸物", name: "吳一無二", dish: "法式甜點", address: "台北市信義區忠孝東路四段553巷22弄37號", link: "https://www.google.com/maps/search/?api=1&query=WUnique+Pâtisserie+吳一無二法式甜點" },
+        { cat: "🍰 甜點 / 咖啡廳 / 飲料 / 炸物", name: "Churros吉那圈", dish: "吉拿棒", address: "台北市大安區光復南路260號", link: "https://www.google.com/maps/search/?api=1&query=Churros吉那圈咖啡" },
+        { cat: "🍰 甜點 / 咖啡廳 / 飲料 / 炸物", name: "Marcoc馬路口", dish: "麵包店", address: "台北市大安區(網傳馬路口烘焙)", link: "https://www.google.com/maps/search/?api=1&query=Marcoc+馬路口" },
+        { cat: "🍰 甜點 / 咖啡廳 / 飲料 / 炸物", name: "COFFEE:STAND UP", dish: "咖啡廳/毛巾卷", address: "台北市大安區延吉街131巷33號", link: "https://www.google.com/maps/search/?api=1&query=COFFEE:STAND+UP" },
+        { cat: "🍰 甜點 / 咖啡廳 / 飲料 / 炸物", name: "破壞者咖啡食堂", dish: "咖啡廳", address: "台北市大安區和平東路二段118巷", link: "https://www.google.com/maps/search/?api=1&query=破壞者咖啡食堂" },
+        { cat: "🍰 甜點 / 咖啡廳 / 飲料 / 炸物", name: "奎士咖啡", dish: "咖啡", address: "台北市信義區忠孝東路五段68號(微風信義)", link: "https://www.google.com/maps/search/?api=1&query=CURISTA+COFFEE+奎士咖啡" },
+        { cat: "🍰 甜點 / 咖啡廳 / 飲料 / 炸物", name: "双妹嘜", dish: "港式養生甜品", address: "台北市中山區農安街2巷20之33號", link: "https://www.google.com/maps/search/?api=1&query=双妹嘜養生甜品" },
+        { cat: "🍰 甜點 / 咖啡廳 / 飲料 / 炸物", name: "阿爸的芋圓", dish: "冰品", address: "新北市永和區保平路18弄1號", link: "https://www.google.com/maps/search/?api=1&query=阿爸的芋圓" },
+        { cat: "🍰 甜點 / 咖啡廳 / 飲料 / 炸物", name: "士林夜市豪大大雞排", dish: "炸雞排", address: "台北市士林區基河路115號(總店)", link: "https://www.google.com/maps/search/?api=1&query=豪大大雞排+士林總店" },
+        { cat: "🍰 甜點 / 咖啡廳 / 飲料 / 炸物", name: "雞の兄弟", dish: "雞肉", address: "台北市文山區興隆路二段(興德市場內)", link: "https://www.google.com/maps/search/?api=1&query=興德市場+雞の兄弟" },
+        { cat: "🍰 甜點 / 咖啡廳 / 飲料 / 炸物", name: "維縈家鄉碳烤雞排", dish: "碳烤雞排", address: "新北市永和區永平路(樂華夜市)", link: "https://www.google.com/maps/search/?api=1&query=維縈家鄉碳烤雞排" },
+        { cat: "🍰 甜點 / 咖啡廳 / 飲料 / 炸物", name: "西八碼頭炸雞", dish: "炸雞", address: "新北市三重區重新路四段(三重店)", link: "https://www.google.com/maps/search/?api=1&query=西八碼頭炸雞+三重店" },
+        { cat: "🍰 甜點 / 咖啡廳 / 飲料 / 炸物", name: "鄭姑媽雞排", dish: "雞排", address: "台北市松山區寧安街7巷", link: "https://www.google.com/maps/search/?api=1&query=鄭姑媽小吃店" }
+    ];
+
+    // 提取行政區的輔助函式
+    function extractRegion(address) {
+        let match = address.match(/(台北市|新北市)?(.{1,3}區)/);
+        if (match) return match[2];
+        if (address.includes("北投")) return "北投區";
+        if (address.includes("陽明山") || address.includes("天母")) return "士林區";
+        return "其他區域";
+    }
+
+    // 將區域加入 rawData 中
+    rawData.forEach(item => {
+        item.region = extractRegion(item.address);
+    });
+
+    // 初始化下拉選單
+    function initFilters() {
+        const catSet = new Set(rawData.map(d => d.cat));
+        const regionSet = new Set(rawData.map(d => d.region).filter(r => r !== "其他區域"));
+        
+        const catSelect = document.getElementById('categoryFilter');
+        catSet.forEach(c => {
+            let option = document.createElement('option');
+            option.value = c;
+            option.textContent = c;
+            catSelect.appendChild(option);
+        });
+
+        const regionSelect = document.getElementById('regionFilter');
+        let sortedRegions = Array.from(regionSet).sort();
+        sortedRegions.forEach(r => {
+            let option = document.createElement('option');
+            option.value = r;
+            option.textContent = r;
+            regionSelect.appendChild(option);
+        });
+    }
+
+    // 渲染資料
+    function renderData(data) {
+        const container = document.getElementById('resultsContainer');
+        container.innerHTML = '';
+
+        if (data.length === 0) {
+            container.innerHTML = '<div class="no-results">找不到符合條件的餐廳 😢</div>';
+            return;
+        }
+
+        // 依分類群組
+        const grouped = data.reduce((acc, curr) => {
+            if (!acc[curr.cat]) acc[curr.cat] = [];
+            acc[curr.cat].push(curr);
+            return acc;
+        }, {});
+
+        // 產出 HTML
+        for (const [category, items] of Object.entries(grouped)) {
+            const section = document.createElement('div');
+            section.className = 'category-section';
+            
+            const title = document.createElement('h3');
+            title.className = 'category-title';
+            title.textContent = category;
+            section.appendChild(title);
+
+            const ul = document.createElement('ul');
+            items.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span class="rest-name">${item.name}</span>
+                    <span class="rest-dish">${item.dish}</span>
+                    <span class="rest-address">${item.address}</span>
+                    <a href="${item.link}" target="_blank" class="map-btn">🗺️ Google Map</a>
+                `;
+                ul.appendChild(li);
+            });
+            section.appendChild(ul);
+            container.appendChild(section);
+        }
+    }
+
+    // 篩選邏輯
+    function filterData() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const catFilter = document.getElementById('categoryFilter').value;
+        const regionFilter = document.getElementById('regionFilter').value;
+
+        const filtered = rawData.filter(item => {
+            const matchesSearch = item.name.toLowerCase().includes(searchTerm) || 
+                                  item.dish.toLowerCase().includes(searchTerm) || 
+                                  item.address.toLowerCase().includes(searchTerm);
+            const matchesCat = catFilter === 'all' || item.cat === catFilter;
+            const matchesRegion = regionFilter === 'all' || item.region === regionFilter;
+
+            return matchesSearch && matchesCat && matchesRegion;
+        });
+
+        renderData(filtered);
+    }
+
+    // 綁定事件監聽器
+    document.getElementById('searchInput').addEventListener('input', filterData);
+    document.getElementById('categoryFilter').addEventListener('change', filterData);
+    document.getElementById('regionFilter').addEventListener('change', filterData);
+
+    // 啟動畫面
+    initFilters();
+    renderData(rawData);
+
+</script>
+</body>
+</html>
